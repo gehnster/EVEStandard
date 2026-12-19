@@ -42,5 +42,35 @@ namespace EVEStandard.API
 
             return ReturnModelDTO<Models.CompatibilityDates>(responseModel);
         }
+
+        /// <summary>
+        /// Get the name of ESI.
+        /// <para>GET /meta/name/</para>
+        /// </summary>
+        /// <param name="ifNoneMatch">ETag from a previous request. A 304 will be returned if this matches the current ETag.</param>
+        /// <returns><see cref="ESIModelDTO{T}"/> containing the name of ESI and its history.</returns>
+        public async Task<ESIModelDTO<Models.MetaName>> GetNameAsync(string ifNoneMatch = null)
+        {
+            var responseModel = await GetAsync("/meta/name/", ifNoneMatch);
+
+            CheckResponse(nameof(GetNameAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
+
+            return ReturnModelDTO<Models.MetaName>(responseModel);
+        }
+
+        /// <summary>
+        /// Get the health status of each API route.
+        /// <para>GET /meta/status/</para>
+        /// </summary>
+        /// <param name="ifNoneMatch">ETag from a previous request. A 304 will be returned if this matches the current ETag.</param>
+        /// <returns><see cref="ESIModelDTO{T}"/> containing the health status of each API route.</returns>
+        public async Task<ESIModelDTO<Models.MetaStatus>> GetStatusAsync(string ifNoneMatch = null)
+        {
+            var responseModel = await GetAsync("/meta/status/", ifNoneMatch);
+
+            CheckResponse(nameof(GetStatusAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
+
+            return ReturnModelDTO<Models.MetaStatus>(responseModel);
+        }
     }
 }
