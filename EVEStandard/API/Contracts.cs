@@ -212,7 +212,7 @@ namespace EVEStandard.API
                 { "page", page.ToString() }
             };
 
-            var responseModel = await GetAsync($"/corporations/{corporationId}/contracts/{contractId}/bids/", auth, ifNoneMatch);
+            var responseModel = await GetAsync($"/corporations/{corporationId}/contracts/{contractId}/bids/", auth, ifNoneMatch, queryParameters);
 
             CheckResponse(nameof(GetCorporationContractBidsAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 

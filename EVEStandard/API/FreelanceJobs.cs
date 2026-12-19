@@ -23,7 +23,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Listing of all public freelance jobs.
-        /// <para>GET /freelance/jobs/</para>
+        /// <para>GET /freelance-jobs/</para>
         /// <para>This endpoint uses cursor-based pagination.</para>
         /// </summary>
         /// <param name="after">Cursor for pagination (next page). Use the cursor value from a previous response.</param>
@@ -65,7 +65,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Get the details of a freelance job.
-        /// <para>GET /freelance/jobs/{job_id}/</para>
+        /// <para>GET /freelance-jobs/{job_id}/</para>
         /// <para>Jobs without an ACL (public jobs) does not require authentication.</para>
         /// <para>Jobs with an ACL requires authentication, and requires that the character is:</para>
         /// <para>- An active participant of the job, or</para>
@@ -86,7 +86,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Listing of all freelance jobs a character is actively participating in.
-        /// <para>GET /characters/{character_id}/freelance/jobs/</para>
+        /// <para>GET /characters/{character_id}/freelance-jobs/</para>
         /// <para>Requires scope: esi-characters.read_freelance_jobs.v1</para>
         /// </summary>
         /// <param name="auth">The <see cref="AuthDTO"/> object.</param>
@@ -96,7 +96,7 @@ namespace EVEStandard.API
         {
             CheckAuth(auth, Scopes.ESI_CHARACTERS_READ_FREELANCE_JOBS_1);
 
-            var responseModel = await GetAsync($"/characters/{auth.CharacterId}/freelance/jobs/", auth, ifNoneMatch);
+            var responseModel = await GetAsync($"/characters/{auth.CharacterId}/freelance-jobs/", auth, ifNoneMatch);
 
             CheckResponse(nameof(GetCharacterFreelanceJobsAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 
@@ -105,7 +105,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Show your participation in a freelance job.
-        /// <para>GET /characters/{character_id}/freelance/jobs/{job_id}/</para>
+        /// <para>GET /characters/{character_id}/freelance-jobs/{job_id}/participation/</para>
         /// <para>Requires scope: esi-characters.read_freelance_jobs.v1</para>
         /// </summary>
         /// <param name="auth">The <see cref="AuthDTO"/> object.</param>
@@ -116,7 +116,7 @@ namespace EVEStandard.API
         {
             CheckAuth(auth, Scopes.ESI_CHARACTERS_READ_FREELANCE_JOBS_1);
 
-            var responseModel = await GetAsync($"/characters/{auth.CharacterId}/freelance/jobs/{jobId}/", auth, ifNoneMatch);
+            var responseModel = await GetAsync($"/characters/{auth.CharacterId}/freelance-jobs/{jobId}/participation/", auth, ifNoneMatch);
 
             CheckResponse(nameof(GetCharacterFreelanceJobParticipationAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 
@@ -125,7 +125,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Listing of all freelance jobs for your corporation.
-        /// <para>GET /corporations/{corporation_id}/freelance/jobs/</para>
+        /// <para>GET /corporations/{corporation_id}/freelance-jobs/</para>
         /// <para>This endpoint uses cursor-based pagination.</para>
         /// <para>Requires scope: esi-corporations.read_freelance_jobs.v1</para>
         /// <para>Requires role: Project_Manager</para>
@@ -167,7 +167,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Listing of all participants of a freelance job.
-        /// <para>GET /corporations/{corporation_id}/freelance/jobs/{job_id}/participants/</para>
+        /// <para>GET /corporations/{corporation_id}/freelance-jobs/{job_id}/participants/</para>
         /// <para>This endpoint uses cursor-based pagination.</para>
         /// <para>Requires scope: esi-corporations.read_freelance_jobs.v1</para>
         /// <para>Requires role: Project_Manager</para>

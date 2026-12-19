@@ -4,6 +4,7 @@
     {
         public const string ESI_ACCESS_READ_LISTS_1 = "esi-access.read_lists.v1";
         public const string ESI_ACTIVITIES_READ_CHARACTER_1 = "esi-activities.read_character.v1";
+        public const string ESI_ACTIVITY_CHAR_READ = "esi.activity.char:read";
         public const string ESI_ALLIANCE_READ_CONTACTS_1 = "esi-alliances.read_contacts.v1";
         public const string ESI_ASSETS_READ_ASSETS_1 = "esi-assets.read_assets.v1";
         public const string ESI_ASSETS_READ_CORP_ASSETS_1 = "esi-assets.read_corporation_assets.v1";
@@ -31,6 +32,7 @@
         public const string ESI_CORPORATIONS_READ_CONTACTS_1 = "esi-corporations.read_contacts.v1";
         public const string ESI_CORPORATIONS_READ_CONTAINER_LOGS_1 = "esi-corporations.read_container_logs.v1";
         public const string ESI_CORPORATIONS_READ_CORPORATION_MEMBERSHIP_1 = "esi-corporations.read_corporation_membership.v1";
+        public const string ESI_CORPORATIONS_READ_DIVISIONS_1 = "esi-corporations.read_divisions.v1";
         public const string ESI_CORPORATIONS_READ_FACILITIES_1 = "esi-corporations.read_facilities.v1";
         public const string ESI_CORPORATIONS_READ_FREELANCE_JOBS_1 = "esi-corporations.read_freelance_jobs.v1";
         public const string ESI_CORPORATIONS_READ_FW_STATS_1 = "esi-corporations.read_fw_stats.v1";
@@ -41,6 +43,7 @@
         public const string ESI_CORPORATIONS_READ_STRUCTURES_1 = "esi-corporations.read_structures.v1";
         public const string ESI_CORPORATIONS_READ_TITLES_1 = "esi-corporations.read_titles.v1";
         public const string ESI_CORPORATIONS_TRACK_MEMBERS_1 = "esi-corporations.track_members.v1";
+        public const string ESI_COSMETIC_CHAR_READ = "esi.cosmetic.char:read";
         public const string ESI_FITTINGS_READ_FITTINGS_1 = "esi-fittings.read_fittings.v1";
         public const string ESI_FITTINGS_WRITE_FITTINGS_1 = "esi-fittings.write_fittings.v1";
         public const string ESI_FLEETS_READ_FLEET_1 = "esi-fleets.read_fleet.v1";

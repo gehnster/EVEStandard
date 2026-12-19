@@ -69,7 +69,7 @@ namespace EVEStandard.Models
         /// </summary>
         /// <value>attack_if_other_security_status_dropping boolean</value>
         [JsonPropertyName("attack_if_other_security_status_dropping")]
-        public bool? AttackIfOtherSecurityStatusDropping { get; set; }
+        public bool AttackIfOtherSecurityStatusDropping { get; set; }
 
         /// <summary>
         /// Starbase (POS) will attack if target&#39;s security standing is lower than this value
@@ -199,14 +199,14 @@ namespace EVEStandard.Models
         /// </summary>
         /// <value>quantity integer</value>
         [JsonPropertyName("quantity")]
-        public long? Quantity { get; set; }
+        public long Quantity { get; set; }
 
         /// <summary>
         /// type_id integer
         /// </summary>
         /// <value>type_id integer</value>
         [JsonPropertyName("type_id")]
-        public long? TypeId { get; set; }
+        public long TypeId { get; set; }
 
         #endregion Properties
     }

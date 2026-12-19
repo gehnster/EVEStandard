@@ -57,7 +57,7 @@ namespace EVEStandard.API
         /// <param name="includeCompleted">Whether retrieve completed character industry jobs as well.</param>
         /// <param name="ifNoneMatch">ETag from a previous request. A 304 will be returned if this matches the current ETag.</param>
         /// <returns><see cref="ESIModelDTO{T}"/> containing industry jobs placed by a character.</returns>
-        public async Task<ESIModelDTO<List<IndustryJob>>> ListCharacterIndustryJobsAsync(AuthDTO auth, bool includeCompleted, string ifNoneMatch = null)
+        public async Task<ESIModelDTO<List<IndustryJob>>> ListCharacterIndustryJobsAsync(AuthDTO auth, bool includeCompleted = false, string ifNoneMatch = null)
         {
             CheckAuth(auth, Scopes.ESI_INDUSTRY_READ_CHARACTER_JOBS_1);
 
@@ -171,7 +171,7 @@ namespace EVEStandard.API
                 { "include_completed", includeCompleted.ToString() }
             };
 
-            var responseModel = await GetAsync($"/corporation/{corporationId}/industry/jobs/", auth, ifNoneMatch, queryParameters);
+            var responseModel = await GetAsync($"/corporations/{corporationId}/industry/jobs/", auth, ifNoneMatch, queryParameters);
 
             CheckResponse(nameof(ListCorporationIndustryJobsAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 
@@ -186,6 +186,7 @@ namespace EVEStandard.API
         /// <param name="auth">The <see cref="AuthDTO"/> object.</param>
         /// <param name="corporationId">An EVE corporation ID.</param>
         /// <param name="page">Which page of results to return. Default value: 1.</param>
+        /// <param name="includeCompleted">Deprecated/obsolete: no longer used by ESI. Retained for backwards compatibility.</param>
         /// <param name="ifNoneMatch">ETag from a previous request. A 304 will be returned if this matches the current ETag.</param>
         /// <returns><see cref="ESIModelDTO{T}"/> containing a list of chunk timers.</returns>
         public async Task<ESIModelDTO<List<MiningExtraction>>> MoonExtractionTimersAsync(AuthDTO auth, long corporationId, int page = 1, bool includeCompleted = false, string ifNoneMatch = null)
@@ -202,6 +203,21 @@ namespace EVEStandard.API
             CheckResponse(nameof(MoonExtractionTimersAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 
             return ReturnModelDTO<List<MiningExtraction>>(responseModel);
+        }
+
+        /// <summary>
+        /// Extraction timers for all moon chunks being extracted by refineries belonging to a corporation.
+        /// <para>GET /corporation/{corporation_id}/mining/extractions/</para>
+        /// <para>Requires one of the following EVE corporation role(s): Structure_manager</para>
+        /// </summary>
+        /// <param name="auth">The <see cref="AuthDTO"/> object.</param>
+        /// <param name="corporationId">An EVE corporation ID.</param>
+        /// <param name="page">Which page of results to return. Default value: 1.</param>
+        /// <param name="ifNoneMatch">ETag from a previous request. A 304 will be returned if this matches the current ETag.</param>
+        /// <returns><see cref="ESIModelDTO{T}"/> containing a list of chunk timers.</returns>
+        public Task<ESIModelDTO<List<MiningExtraction>>> MoonExtractionTimersAsync(AuthDTO auth, long corporationId, int page, string ifNoneMatch)
+        {
+            return MoonExtractionTimersAsync(auth, corporationId, page, false, ifNoneMatch);
         }
     }
 }

@@ -18,7 +18,7 @@ namespace EVEStandard.Models
         /// </summary>
         /// <value>default_value number</value>
         [JsonPropertyName("default_value")]
-        public float? DefaultValue { get; set; }
+        public double? DefaultValue { get; set; }
 
         /// <summary>
         /// description string

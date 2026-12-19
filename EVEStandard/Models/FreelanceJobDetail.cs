@@ -394,36 +394,6 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// List of character IDs with access
-        /// </summary>
-        [JsonPropertyName("character_ids")]
-        public List<long> CharacterIds { get; set; }
-
-        /// <summary>
-        /// List of corporation IDs with access
-        /// </summary>
-        [JsonPropertyName("corporation_ids")]
-        public List<long> CorporationIds { get; set; }
-
-        /// <summary>
-        /// List of alliance IDs with access
-        /// </summary>
-        [JsonPropertyName("alliance_ids")]
-        public List<long> AllianceIds { get; set; }
-
-        /// <summary>
-        /// Minimum security status required
-        /// </summary>
-        [JsonPropertyName("min_security_status")]
-        public float? MinSecurityStatus { get; set; }
-
-        /// <summary>
-        /// Minimum standing required
-        /// </summary>
-        [JsonPropertyName("min_standing")]
-        public float? MinStanding { get; set; }
-
-        /// <summary>
         /// Minimum age of the participant, in days
         /// </summary>
         [JsonPropertyName("minimum_age")]
@@ -434,6 +404,41 @@ namespace EVEStandard.Models
         /// </summary>
         [JsonPropertyName("maximum_age")]
         public long? MaximumAge { get; set; }
+
+        /// <summary>
+        /// List of character IDs with access
+        /// </summary>
+        [Obsolete("Not part of the ESI freelance job restrictions schema. Retained for backwards compatibility.")]
+        [JsonPropertyName("character_ids")]
+        public List<long> CharacterIds { get; set; }
+
+        /// <summary>
+        /// List of corporation IDs with access
+        /// </summary>
+        [Obsolete("Not part of the ESI freelance job restrictions schema. Retained for backwards compatibility.")]
+        [JsonPropertyName("corporation_ids")]
+        public List<long> CorporationIds { get; set; }
+
+        /// <summary>
+        /// List of alliance IDs with access
+        /// </summary>
+        [Obsolete("Not part of the ESI freelance job restrictions schema. Retained for backwards compatibility.")]
+        [JsonPropertyName("alliance_ids")]
+        public List<long> AllianceIds { get; set; }
+
+        /// <summary>
+        /// Minimum security status required
+        /// </summary>
+        [Obsolete("Not part of the ESI freelance job restrictions schema. Retained for backwards compatibility.")]
+        [JsonPropertyName("min_security_status")]
+        public float? MinSecurityStatus { get; set; }
+
+        /// <summary>
+        /// Minimum standing required
+        /// </summary>
+        [Obsolete("Not part of the ESI freelance job restrictions schema. Retained for backwards compatibility.")]
+        [JsonPropertyName("min_standing")]
+        public float? MinStanding { get; set; }
 
         #endregion Properties
     }

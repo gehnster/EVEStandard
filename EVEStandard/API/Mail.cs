@@ -29,15 +29,21 @@ namespace EVEStandard.API
         /// <param name="lastMailId">List only mail with an ID lower than the given ID, if present.</param>
         /// <param name="ifNoneMatch">ETag from a previous request. A 304 will be returned if this matches the current ETag.</param>
         /// <returns><see cref="ESIModelDTO{T}"/> containing the requested mail.</returns>
-        public async Task<ESIModelDTO<List<Models.Mail>>> ReturnMailHeadersAsync(AuthDTO auth, List<long> labels, long lastMailId, string ifNoneMatch = null)
+        public async Task<ESIModelDTO<List<Models.Mail>>> ReturnMailHeadersAsync(AuthDTO auth, List<long> labels = null, long? lastMailId = null, string ifNoneMatch = null)
         {
             CheckAuth(auth, Scopes.ESI_MAIL_READ_MAIL_1);
 
-            var queryParameters = new Dictionary<string, string>
+            var queryParameters = new Dictionary<string, string>();
+
+            if (labels != null && labels.Count > 0)
             {
-                { "labels", labels == null || labels.Count == 0 ? "" : string.Join("\n", labels) },
-                { "last_mail_id", lastMailId.ToString() }
-            };
+                queryParameters.Add("labels", string.Join("\n", labels));
+            }
+
+            if (lastMailId.HasValue)
+            {
+                queryParameters.Add("last_mail_id", lastMailId.Value.ToString());
+            }
 
             var responseModel = await GetAsync($"/characters/{auth.CharacterId}/mail/", auth, ifNoneMatch, queryParameters);
 
@@ -190,7 +196,7 @@ namespace EVEStandard.API
 
             var responseModel = await PutAsync($"/characters/{auth.CharacterId}/mail/{mailId}/", auth, contents);
 
-            CheckResponse(nameof(ReturnMailAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
+            CheckResponse(nameof(UpdateMetadataAboutMailAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
         }
     }
 }

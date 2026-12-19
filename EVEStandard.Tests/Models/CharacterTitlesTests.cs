@@ -35,7 +35,7 @@ namespace EVEStandard.Models.Tests
         [Fact]
         public void CharacterInfo_AtOlderCompatDate_NewFieldsAreNull()
         {
-            // Prior to 2026-06-09 the response carries "title"; the new fields are absent and stay null.
+            // Prior to 2026-06-09 the response carries "title"; the new fields are absent.
             var json = @"{
                 ""name"": ""Some Capsuleer"",
                 ""corporation_id"": 98000001,
@@ -53,7 +53,7 @@ namespace EVEStandard.Models.Tests
 #pragma warning restore CS0618
             Assert.Null(info.CorporationTitle);
             Assert.Null(info.CharacterTitleId);
-            Assert.Null(info.AchievementScore);
+            Assert.Equal(0, info.AchievementScore);
         }
     }
 }

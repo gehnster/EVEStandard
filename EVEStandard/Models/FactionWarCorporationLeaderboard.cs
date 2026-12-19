@@ -9,13 +9,13 @@ namespace EVEStandard.Models
         /// Gets or Sets Kills
         /// </summary>
         [JsonPropertyName("kills")]
-        public FactionWarPilotTimeframe Kills { get; set; }
+        public FactionWarCorporationTimeframe Kills { get; set; }
 
         /// <summary>
         /// Gets or Sets VictoryPoints
         /// </summary>
         [JsonPropertyName("victory_points")]
-        public FactionWarPilotTimeframe VictoryPoints { get; set; }
+        public FactionWarCorporationTimeframe VictoryPoints { get; set; }
     }
 
     public class FactionWarCorporationTimeframe : ModelBase<FactionWarCorporationTimeframe>

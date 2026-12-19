@@ -110,7 +110,7 @@ namespace EVEStandard.Models
 
         /// <summary>
         /// The character's corporation title. Available at compatibility date 2026-06-09 and later
-        /// (the renamed replacement for <see cref="Title"/>).
+        /// (the renamed replacement for the legacy <c>title</c> field).
         /// </summary>
         /// <value>The character's corporation title.</value>
         [JsonPropertyName("corporation_title")]
@@ -129,7 +129,7 @@ namespace EVEStandard.Models
         /// </summary>
         /// <value>The character's total achievement score.</value>
         [JsonPropertyName("achievement_score")]
-        public long? AchievementScore { get; set; }
+        public long AchievementScore { get; set; }
 
         #endregion Properties
     }

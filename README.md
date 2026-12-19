@@ -163,11 +163,11 @@ For details, see [Equinox on ESI: Structures, Sovereignty and Access Lists](http
 
 At compatibility date **2026-06-09**, `GET /characters/{character_id}` (`Character.GetCharacterInfoAsync`) changed:
 
-- `title` was renamed to `corporation_title` → use `CharacterInfo.CorporationTitle` (the old `CharacterInfo.Title` is marked `[Obsolete]` and only populated at earlier compatibility dates).
+- `title` was renamed to `corporation_title` → use `CharacterInfo.CorporationTitle` (the old `CharacterInfo.Title` is marked `[Obsolete]` and retained for backwards compatibility with earlier compatibility dates).
 - New `CharacterInfo.CharacterTitleId` (the UUID of the title the character currently displays).
-- New `CharacterInfo.AchievementScore` (the character's total achievement score).
+- New `CharacterInfo.AchievementScore` (the character's total achievement score; defaults to `0` when absent at older compatibility dates).
 
-Only the fields applicable to your chosen compatibility date are populated; the others stay null. For details, see [Cradle of War on ESI: Character Titles and Achievements](https://developers.eveonline.com/blog/cradle-of-war-on-esi-character-titles-and-achievements).
+Only the fields applicable to your chosen compatibility date are populated; others stay null (or `0` for non-nullable numeric fields). For details, see [Cradle of War on ESI: Character Titles and Achievements](https://developers.eveonline.com/blog/cradle-of-war-on-esi-character-titles-and-achievements).
 
 ## Donate
 Feel like donating to show appreciation for the time and effort I've put into creating and maintaining this library? Consider either becoming a GitHub Sponsor or donating ISK to ```Gehnster```

@@ -74,6 +74,7 @@ namespace EVEStandard
         public Contracts Contracts { get; private set; }
         public Corporation Corporation { get; private set; }
         public CorporationProjects CorporationProjects { get; private set; }
+        public Cosmetics Cosmetics { get; private set; }
         public Dogma Dogma { get; private set; }
         public FactionWarfare FactionWarfare { get; private set; }
         public Fittings Fittings { get; private set; }
@@ -88,6 +89,8 @@ namespace EVEStandard
         public Mail Mail { get; private set; }
         public Market Market { get; private set; }
         public Meta Meta { get; private set; }
+        public MilitaryCampaigns MilitaryCampaigns { get; private set; }
+        public ParagonHub ParagonHub { get; private set; }
         public PlanetaryInteraction PlanetaryInteraction { get; private set; }
         public Routes Routes { get; private set; }
         public Search Search { get; private set; }
@@ -147,6 +150,10 @@ namespace EVEStandard
             {
                 HTTP = http
             };
+            Cosmetics = new Cosmetics(dataSource, compatibilityDate)
+            {
+                HTTP = http
+            };
             Dogma = new Dogma(dataSource, compatibilityDate)
             {
                 HTTP = http
@@ -200,6 +207,14 @@ namespace EVEStandard
                 HTTP = http
             };
             Meta = new Meta(dataSource, compatibilityDate)
+            {
+                HTTP = http
+            };
+            MilitaryCampaigns = new MilitaryCampaigns(dataSource, compatibilityDate)
+            {
+                HTTP = http
+            };
+            ParagonHub = new ParagonHub(dataSource, compatibilityDate)
             {
                 HTTP = http
             };
