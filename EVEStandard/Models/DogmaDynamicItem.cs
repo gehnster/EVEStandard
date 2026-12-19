@@ -71,7 +71,7 @@ namespace EVEStandard.Models
         /// </summary>
         /// <value>value number</value>
         [JsonPropertyName("value")]
-        public float Value { get; set; }
+        public double Value { get; set; }
 
         #endregion Properties
     }

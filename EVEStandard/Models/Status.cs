@@ -39,7 +39,7 @@ namespace EVEStandard.Models
         ///   <c>true</c> if vip; otherwise, <c>false</c>.
         /// </value>
         [JsonPropertyName("vip")]
-        public bool? VIP { get; set; }
+        public bool VIP { get; set; }
 
         #endregion Properties
     }

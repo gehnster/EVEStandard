@@ -82,6 +82,12 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
+        /// Assigned career path
+        /// </summary>
+        [JsonPropertyName("career")]
+        public string Career { get; set; }
+
+        /// <summary>
         /// Project description
         /// </summary>
         [JsonPropertyName("description")]
@@ -99,6 +105,12 @@ namespace EVEStandard.Models
         [JsonPropertyName("expires")]
         public DateTime? Expires { get; set; }
 
+        /// <summary>
+        /// Moment this project transitioned to a non-active state
+        /// </summary>
+        [JsonPropertyName("finished")]
+        public DateTime? Finished { get; set; }
+
         #endregion Properties
     }
 
@@ -112,14 +124,14 @@ namespace EVEStandard.Models
         /// <summary>
         /// Character ID of the project creator
         /// </summary>
-        [JsonPropertyName("character_id")]
-        public long CharacterId { get; set; }
+        [JsonPropertyName("id")]
+        public long Id { get; set; }
 
         /// <summary>
-        /// Corporation ID of the project creator
+        /// Creator's name
         /// </summary>
-        [JsonPropertyName("corporation_id")]
-        public long? CorporationId { get; set; }
+        [JsonPropertyName("name")]
+        public string Name { get; set; }
 
         #endregion Properties
     }
@@ -244,22 +256,16 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Current progress value
+        /// Current progress
         /// </summary>
         [JsonPropertyName("current")]
-        public long? Current { get; set; }
+        public long Current { get; set; }
 
         /// <summary>
-        /// Target progress value
+        /// Desired progress
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
-
-        /// <summary>
-        /// Progress percentage
-        /// </summary>
-        [JsonPropertyName("percentage")]
-        public float? Percentage { get; set; }
+        [JsonPropertyName("desired")]
+        public long Desired { get; set; }
 
         #endregion Properties
     }
@@ -272,22 +278,28 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Whether contributions are allowed
+        /// Limit on the contribution of the individual participant
         /// </summary>
-        [JsonPropertyName("allowed")]
-        public bool? Allowed { get; set; }
+        [JsonPropertyName("participation_limit")]
+        public long? ParticipationLimit { get; set; }
 
         /// <summary>
-        /// Minimum contribution amount
+        /// ISK reward per contribution
         /// </summary>
-        [JsonPropertyName("minimum")]
-        public long? Minimum { get; set; }
+        [JsonPropertyName("reward_per_contribution")]
+        public double? RewardPerContribution { get; set; }
 
         /// <summary>
-        /// Maximum contribution amount
+        /// Limit on amount of contribution per submission
         /// </summary>
-        [JsonPropertyName("maximum")]
-        public long? Maximum { get; set; }
+        [JsonPropertyName("submission_limit")]
+        public long? SubmissionLimit { get; set; }
+
+        /// <summary>
+        /// Multiplier towards progress per contribution
+        /// </summary>
+        [JsonPropertyName("submission_multiplier")]
+        public double? SubmissionMultiplier { get; set; }
 
         #endregion Properties
     }
@@ -300,27 +312,69 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Reward amount
+        /// Original amount of ISK that was reserved for this project
         /// </summary>
-        [JsonPropertyName("amount")]
-        public long? Amount { get; set; }
+        [JsonPropertyName("initial")]
+        public double Initial { get; set; }
 
         /// <summary>
-        /// Reward type ID
+        /// Remaining ISK to be awarded
         /// </summary>
-        [JsonPropertyName("type_id")]
-        public long? TypeId { get; set; }
-
-        /// <summary>
-        /// Reward description
-        /// </summary>
-        [JsonPropertyName("description")]
-        public string Description { get; set; }
+        [JsonPropertyName("remaining")]
+        public double Remaining { get; set; }
 
         #endregion Properties
     }
 
     #region Configuration Types
+
+    /// <summary>
+    /// Matcher for an archetype
+    /// </summary>
+    public class ProjectArchetypeMatcher : ModelBase<ProjectArchetypeMatcher>
+    {
+        /// <summary>
+        /// Archetype ID
+        /// </summary>
+        [JsonPropertyName("archetype_id")]
+        public long? ArchetypeId { get; set; }
+    }
+
+    /// <summary>
+    /// Matcher for a corporation
+    /// </summary>
+    public class ProjectCorporationMatcher : ModelBase<ProjectCorporationMatcher>
+    {
+        /// <summary>
+        /// Corporation ID
+        /// </summary>
+        [JsonPropertyName("corporation_id")]
+        public long? CorporationId { get; set; }
+    }
+
+    /// <summary>
+    /// Matcher for a faction
+    /// </summary>
+    public class ProjectFactionMatcher : ModelBase<ProjectFactionMatcher>
+    {
+        /// <summary>
+        /// Faction ID
+        /// </summary>
+        [JsonPropertyName("faction_id")]
+        public long? FactionId { get; set; }
+    }
+
+    /// <summary>
+    /// Matcher for a signature
+    /// </summary>
+    public class ProjectSignatureMatcher : ModelBase<ProjectSignatureMatcher>
+    {
+        /// <summary>
+        /// Signature type ID
+        /// </summary>
+        [JsonPropertyName("signature_type_id")]
+        public long? SignatureTypeId { get; set; }
+    }
 
     /// <summary>
     /// Capture factional warfare complex configuration
@@ -330,10 +384,22 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Target number of captures
+        /// Archetype of complex
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("archetypes")]
+        public List<ProjectArchetypeMatcher> Archetypes { get; set; }
+
+        /// <summary>
+        /// Faction to capture for
+        /// </summary>
+        [JsonPropertyName("factions")]
+        public List<ProjectFactionMatcher> Factions { get; set; }
+
+        /// <summary>
+        /// Location of complex
+        /// </summary>
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
 
         #endregion Properties
     }
@@ -346,10 +412,22 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Target damage amount
+        /// Identity of capsuleer
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("identities")]
+        public List<object> Identities { get; set; }
+
+        /// <summary>
+        /// Location of capsuleer's ship
+        /// </summary>
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
+
+        /// <summary>
+        /// Ship-type of capsuleer's ship
+        /// </summary>
+        [JsonPropertyName("ships")]
+        public List<object> Ships { get; set; }
 
         #endregion Properties
     }
@@ -362,10 +440,22 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Target number of defenses
+        /// Archetype of complex
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("archetypes")]
+        public List<ProjectArchetypeMatcher> Archetypes { get; set; }
+
+        /// <summary>
+        /// Faction to defend for
+        /// </summary>
+        [JsonPropertyName("factions")]
+        public List<ProjectFactionMatcher> Factions { get; set; }
+
+        /// <summary>
+        /// Location of complex
+        /// </summary>
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
 
         #endregion Properties
     }
@@ -378,16 +468,22 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Item type ID to deliver
+        /// Docking location to deliver to
         /// </summary>
-        [JsonPropertyName("type_id")]
-        public long? TypeId { get; set; }
+        [JsonPropertyName("docking_locations")]
+        public List<object> DockingLocations { get; set; }
 
         /// <summary>
-        /// Target quantity to deliver
+        /// Item to deliver
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("items")]
+        public List<object> Items { get; set; }
+
+        /// <summary>
+        /// Office to deliver to
+        /// </summary>
+        [JsonPropertyName("office_id")]
+        public long? OfficeId { get; set; }
 
         #endregion Properties
     }
@@ -400,10 +496,10 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Target number of NPCs to destroy
+        /// Location of non-capsuleer
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
 
         #endregion Properties
     }
@@ -416,10 +512,22 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Target number of ships to destroy
+        /// Identity of capsuleer
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("identities")]
+        public List<object> Identities { get; set; }
+
+        /// <summary>
+        /// Location of capsuleer's ship
+        /// </summary>
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
+
+        /// <summary>
+        /// Ship-type of capsuleer's ship
+        /// </summary>
+        [JsonPropertyName("ships")]
+        public List<object> Ships { get; set; }
 
         #endregion Properties
     }
@@ -432,16 +540,10 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Corporation ID for loyalty points
+        /// Corporation issuing loyalty points
         /// </summary>
-        [JsonPropertyName("corporation_id")]
-        public long? CorporationId { get; set; }
-
-        /// <summary>
-        /// Target loyalty points to earn
-        /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("corporations")]
+        public List<ProjectCorporationMatcher> Corporations { get; set; }
 
         #endregion Properties
     }
@@ -454,10 +556,22 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Target number of ships lost
+        /// Identity of killer
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("identities")]
+        public List<object> Identities { get; set; }
+
+        /// <summary>
+        /// Location of lost ship
+        /// </summary>
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
+
+        /// <summary>
+        /// Ship-type of lost ship
+        /// </summary>
+        [JsonPropertyName("ships")]
+        public List<object> Ships { get; set; }
 
         #endregion Properties
     }
@@ -467,15 +581,6 @@ namespace EVEStandard.Models
     /// </summary>
     public class ManualConfig : ModelBase<ManualConfig>
     {
-        #region Properties
-
-        /// <summary>
-        /// Target amount for manual contribution
-        /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
-
-        #endregion Properties
     }
 
     /// <summary>
@@ -486,16 +591,22 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Item type ID to manufacture
+        /// Station / structure to manufacture in
         /// </summary>
-        [JsonPropertyName("type_id")]
-        public long? TypeId { get; set; }
+        [JsonPropertyName("docking_locations")]
+        public List<object> DockingLocations { get; set; }
 
         /// <summary>
-        /// Target quantity to manufacture
+        /// Item to manufacture
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("items")]
+        public List<object> Items { get; set; }
+
+        /// <summary>
+        /// Manufacture for
+        /// </summary>
+        [JsonPropertyName("owner")]
+        public string Owner { get; set; }
 
         #endregion Properties
     }
@@ -508,16 +619,16 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Material type ID to mine
+        /// Location to mine
         /// </summary>
-        [JsonPropertyName("type_id")]
-        public long? TypeId { get; set; }
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
 
         /// <summary>
-        /// Target quantity to mine
+        /// Materials to mine
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("materials")]
+        public List<object> Materials { get; set; }
 
         #endregion Properties
     }
@@ -530,10 +641,22 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Target shield boost amount
+        /// Identity of capsuleer to boost
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("identities")]
+        public List<object> Identities { get; set; }
+
+        /// <summary>
+        /// Location of capsuleer's ship to boost
+        /// </summary>
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
+
+        /// <summary>
+        /// Ship-type of capsuleer's ship to boost
+        /// </summary>
+        [JsonPropertyName("ships")]
+        public List<object> Ships { get; set; }
 
         #endregion Properties
     }
@@ -546,10 +669,22 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Target armor repair amount
+        /// Identity of capsuleer to repair
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("identities")]
+        public List<object> Identities { get; set; }
+
+        /// <summary>
+        /// Location of capsuleer's ship to repair
+        /// </summary>
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
+
+        /// <summary>
+        /// Ship-type of capsuleer's ship to repair
+        /// </summary>
+        [JsonPropertyName("ships")]
+        public List<object> Ships { get; set; }
 
         #endregion Properties
     }
@@ -562,10 +697,10 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Target number of wrecks to salvage
+        /// Location of wreck
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
 
         #endregion Properties
     }
@@ -578,10 +713,16 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Target number of signatures to scan
+        /// Locations of signatures
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
+
+        /// <summary>
+        /// Signatures to scan
+        /// </summary>
+        [JsonPropertyName("signatures")]
+        public List<ProjectSignatureMatcher> Signatures { get; set; }
 
         #endregion Properties
     }
@@ -594,10 +735,34 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Target insurance amount
+        /// Conflict type
         /// </summary>
-        [JsonPropertyName("target")]
-        public long? Target { get; set; }
+        [JsonPropertyName("conflict_type")]
+        public string ConflictType { get; set; }
+
+        /// <summary>
+        /// Identity of killer
+        /// </summary>
+        [JsonPropertyName("identities")]
+        public List<object> Identities { get; set; }
+
+        /// <summary>
+        /// Location of lost ship
+        /// </summary>
+        [JsonPropertyName("locations")]
+        public List<object> Locations { get; set; }
+
+        /// <summary>
+        /// Reimburse implants
+        /// </summary>
+        [JsonPropertyName("reimburse_implants")]
+        public bool ReimburseImplants { get; set; }
+
+        /// <summary>
+        /// Ship-type of lost ship
+        /// </summary>
+        [JsonPropertyName("ships")]
+        public List<object> Ships { get; set; }
 
         #endregion Properties
     }
@@ -610,10 +775,16 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Raw configuration data
+        /// JSON-encoded configuration
         /// </summary>
         [JsonPropertyName("data")]
-        public Dictionary<string, object> Data { get; set; }
+        public object Data { get; set; }
+
+        /// <summary>
+        /// Configuration type
+        /// </summary>
+        [JsonPropertyName("type")]
+        public string Type { get; set; }
 
         #endregion Properties
     }

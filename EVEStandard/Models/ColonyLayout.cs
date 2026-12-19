@@ -59,14 +59,14 @@ namespace EVEStandard.Models
         /// </summary>
         /// <value>latitude number</value>
         [JsonPropertyName("latitude")]
-        public float Latitude { get; set; }
+        public double Latitude { get; set; }
 
         /// <summary>
         /// longitude number
         /// </summary>
         /// <value>longitude number</value>
         [JsonPropertyName("longitude")]
-        public float Longitude { get; set; }
+        public double Longitude { get; set; }
 
         /// <summary>
         /// pin_id integer
@@ -165,7 +165,7 @@ namespace EVEStandard.Models
         /// </summary>
         /// <value>quantity number</value>
         [JsonPropertyName("quantity")]
-        public float Quantity { get; set; }
+        public double Quantity { get; set; }
 
         /// <summary>
         /// list of pin ID waypoints
@@ -203,7 +203,7 @@ namespace EVEStandard.Models
         /// </summary>
         /// <value>head_radius number</value>
         [JsonPropertyName("head_radius")]
-        public float? HeadRadius { get; set; }
+        public double? HeadRadius { get; set; }
 
         /// <summary>
         /// qty_per_cycle integer
@@ -254,13 +254,13 @@ namespace EVEStandard.Models
         /// </summary>
         /// <value>latitude number</value>
         [JsonPropertyName("latitude")]
-        public float Latitude { get; set; }
+        public double Latitude { get; set; }
 
         /// <summary>
         /// longitude number
         /// </summary>
         /// <value>longitude number</value>
         [JsonPropertyName("longitude")]
-        public float Longitude { get; set; }
+        public double Longitude { get; set; }
     }
 }

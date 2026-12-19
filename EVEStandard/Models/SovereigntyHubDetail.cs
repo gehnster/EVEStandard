@@ -12,7 +12,7 @@ namespace EVEStandard.Models
         /// </summary>
         /// <value>Access List with who can manage Sovereignty Hub's fuel</value>
         [JsonPropertyName("fuel_access_list_id")]
-        public long FuelAccessListId { get; set; }
+        public long? FuelAccessListId { get; set; }
 
         /// <summary>
         /// Sovereignty Hub's ID

@@ -17,6 +17,12 @@ namespace EVEStandard.Models
         [JsonPropertyName("contributors")]
         public List<ProjectContributor> Contributors { get; set; }
 
+        /// <summary>
+        /// Cursor information for pagination
+        /// </summary>
+        [JsonPropertyName("cursor")]
+        public Cursor Cursor { get; set; }
+
         #endregion Properties
     }
 
