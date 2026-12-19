@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System;
+using System.Text.Json.Serialization;
 
 namespace EVEStandard.Models
 {
@@ -26,6 +27,14 @@ namespace EVEStandard.Models
         /// <value>px256x256 string</value>
         [JsonPropertyName("px256x256")]
         public string Px256x256 { get; set; }
+
+        /// <summary>
+        ///     px512x512 string
+        /// </summary>
+        /// <value>px512x512 string</value>
+        [Obsolete("Not part of the ESI icons schema. Retained for backwards compatibility.")]
+        [JsonPropertyName("px512x512")]
+        public string Px512x512 { get; set; }
 
         #endregion
     }

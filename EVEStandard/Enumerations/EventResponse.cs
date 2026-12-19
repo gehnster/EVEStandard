@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System;
+using System.Text.Json.Serialization;
 
 namespace EVEStandard.Enumerations
 {
@@ -7,6 +8,8 @@ namespace EVEStandard.Enumerations
     {
         accepted,
         declined,
-        tentative
+        tentative,
+        [Obsolete("Not a valid response value for PUT calendar event requests. Retained for backwards compatibility when reading older data.")]
+        not_responded
     }
 }

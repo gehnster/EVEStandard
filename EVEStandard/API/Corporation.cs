@@ -179,9 +179,10 @@ namespace EVEStandard.API
         /// <param name="auth">The <see cref="AuthDTO"/> object.</param>
         /// <param name="corporationId">An EVE corporation ID.</param>
         /// <param name="page">Which page of results to return. Default value: 1.</param>
+        /// <param name="language">Deprecated/obsolete: language to use in the response. Retained for backwards compatibility; omitted from the request when null.</param>
         /// <param name="ifNoneMatch">ETag from a previous request. A 304 will be returned if this matches the current ETag.</param>
         /// <returns><see cref="ESIModelDTO{T}"/> containing a list of corporation structures’ information.</returns>
-        public async Task<ESIModelDTO<List<CorporationStructure>>> GetCorporationStructuresAsync(AuthDTO auth, long corporationId, int page = 1, string ifNoneMatch = null)
+        public async Task<ESIModelDTO<List<CorporationStructure>>> GetCorporationStructuresAsync(AuthDTO auth, long corporationId, int page = 1, string language = null, string ifNoneMatch = null)
         {
             CheckAuth(auth, Scopes.ESI_CORPORATIONS_READ_STRUCTURES_1);
 
@@ -189,6 +190,11 @@ namespace EVEStandard.API
             {
                 { "page", page.ToString() }
             };
+
+            if (!string.IsNullOrEmpty(language))
+            {
+                queryParameters.Add("language", language);
+            }
 
             var responseModel = await GetAsync($"/corporations/{corporationId}/structures/", auth, ifNoneMatch, queryParameters);
 

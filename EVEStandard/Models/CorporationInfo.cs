@@ -50,6 +50,14 @@ namespace EVEStandard.Models
         public long? EnlistedFactionId { get; set; }
 
         /// <summary>
+        /// faction_id integer
+        /// </summary>
+        /// <value>faction_id integer</value>
+        [Obsolete("Use EnlistedFactionId for compatibility date 2026-11-19 and later. Retained for older compatibility dates.")]
+        [JsonPropertyName("faction_id")]
+        public long? FactionId { get; set; }
+
+        /// <summary>
         /// Corporation's friendly fire status
         /// </summary>
         /// <value>Corporation's friendly fire status</value>
@@ -104,6 +112,14 @@ namespace EVEStandard.Models
         /// <value>Corporation's tax rates</value>
         [JsonPropertyName("tax_rates")]
         public CorporationTaxRates TaxRates { get; set; }
+
+        /// <summary>
+        /// tax_rate number
+        /// </summary>
+        /// <value>tax_rate number</value>
+        [Obsolete("Use TaxRates for compatibility date 2026-11-19 and later. Retained for older compatibility dates.")]
+        [JsonPropertyName("tax_rate")]
+        public float TaxRate { get; set; }
 
         /// <summary>
         /// the short name of the corporation

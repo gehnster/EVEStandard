@@ -97,6 +97,18 @@ namespace EVEStandard.Models
         public float? SecurityStatus { get; set; }
 
         /// <summary>
+        /// The individual title of the character.
+        /// </summary>
+        /// <remarks>
+        /// Renamed to <c>corporation_title</c> by ESI at compatibility date 2026-06-09; populated only at
+        /// earlier compatibility dates. Use <see cref="CorporationTitle"/> at 2026-06-09 and later.
+        /// See https://developers.eveonline.com/blog/cradle-of-war-on-esi-character-titles-and-achievements
+        /// </remarks>
+        [Obsolete("Renamed to corporation_title by ESI at compatibility date 2026-06-09. Use CorporationTitle at 2026-06-09 and later.")]
+        [JsonPropertyName("title")]
+        public string Title { get; set; }
+
+        /// <summary>
         /// The character's corporation title. Available at compatibility date 2026-06-09 and later
         /// (the renamed replacement for the legacy <c>title</c> field).
         /// </summary>

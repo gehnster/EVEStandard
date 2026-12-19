@@ -69,6 +69,62 @@ namespace EVEStandard.Models
         [JsonPropertyName("state")]
         public string State { get; set; }
 
+        /// <summary>
+        /// The type/category of the project
+        /// </summary>
+        [Obsolete("Not part of the ESI projects listing schema. Retained for backwards compatibility.")]
+        [JsonPropertyName("type")]
+        public string Type { get; set; }
+
+        /// <summary>
+        /// The title/name of the project
+        /// </summary>
+        [Obsolete("Use Name for compatibility date 2026-11-19 and later. Retained for older compatibility dates.")]
+        [JsonPropertyName("title")]
+        public string Title { get; set; }
+
+        /// <summary>
+        /// Description of the project
+        /// </summary>
+        [Obsolete("Not part of the ESI projects listing schema. Retained for backwards compatibility.")]
+        [JsonPropertyName("description")]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// Status of the project
+        /// </summary>
+        [Obsolete("Use State for compatibility date 2026-11-19 and later. Retained for older compatibility dates.")]
+        [JsonPropertyName("status")]
+        public string Status { get; set; }
+
+        /// <summary>
+        /// When the project was created
+        /// </summary>
+        [Obsolete("Not part of the ESI projects listing schema. Retained for backwards compatibility.")]
+        [JsonPropertyName("created")]
+        public DateTime? Created { get; set; }
+
+        /// <summary>
+        /// When the project was last modified
+        /// </summary>
+        [Obsolete("Use LastModified for compatibility date 2026-11-19 and later. Retained for older compatibility dates.")]
+        [JsonPropertyName("modified")]
+        public DateTime Modified { get; set; }
+
+        /// <summary>
+        /// Deadline for the project, if any
+        /// </summary>
+        [Obsolete("Not part of the ESI projects listing schema. Retained for backwards compatibility.")]
+        [JsonPropertyName("deadline")]
+        public DateTime? Deadline { get; set; }
+
+        /// <summary>
+        /// The character ID of the project creator
+        /// </summary>
+        [Obsolete("Not part of the ESI projects listing schema. Retained for backwards compatibility.")]
+        [JsonPropertyName("creator_id")]
+        public long? CreatorId { get; set; }
+
         #endregion Properties
     }
 

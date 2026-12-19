@@ -163,7 +163,7 @@ For details, see [Equinox on ESI: Structures, Sovereignty and Access Lists](http
 
 At compatibility date **2026-06-09**, `GET /characters/{character_id}` (`Character.GetCharacterInfoAsync`) changed:
 
-- `title` was renamed to `corporation_title` → use `CharacterInfo.CorporationTitle`.
+- `title` was renamed to `corporation_title` → use `CharacterInfo.CorporationTitle` (the old `CharacterInfo.Title` is marked `[Obsolete]` and retained for backwards compatibility with earlier compatibility dates).
 - New `CharacterInfo.CharacterTitleId` (the UUID of the title the character currently displays).
 - New `CharacterInfo.AchievementScore` (the character's total achievement score; defaults to `0` when absent at older compatibility dates).
 
