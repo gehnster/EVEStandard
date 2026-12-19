@@ -206,7 +206,7 @@ namespace EVEStandard.API
 
             var responseModel = await GetAsync($"/markets/{regionId}/types/", ifNoneMatch, queryParameters);
 
-            CheckResponse(nameof(ListHistoricalOrdersByCharacterAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
+            CheckResponse(nameof(ListTypeIdsRelevantToMarketAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 
             return ReturnModelDTO<List<long>>(responseModel);
         }
@@ -248,7 +248,7 @@ namespace EVEStandard.API
         /// <returns><see cref="ESIModelDTO{T}"/> containing expired and cancelled market orders placed on behalf of a corporation.</returns>
         public async Task<ESIModelDTO<List<CorporationMarketOrderHistory>>> ListHistoricalOrdersByCorporationAsync(AuthDTO auth, long corporationId, int page = 1, string ifNoneMatch = null)
         {
-            CheckAuth(auth, Scopes.ESI_MARKETS_READ_CHARACTER_ORDERS_1);
+            CheckAuth(auth, Scopes.ESI_MARKETS_READ_CORPORATION_ORDERS_1);
 
             var queryParameters = new Dictionary<string, string>
             {

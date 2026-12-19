@@ -35,7 +35,7 @@ namespace EVEStandard.API
         /// <param name="limit">Maximum number of results to return. Default is 100.</param>
         /// <param name="ifNoneMatch">ETag from a previous request. A 304 will be returned if this matches the current ETag.</param>
         /// <returns><see cref="ESIModelDTO{T}"/> containing a list of corporation projects.</returns>
-        public async Task<ESIModelDTO<List<CorporationProject>>> GetCorporationProjectsAsync(AuthDTO auth, long corporationId, string state = null, string after = null, string before = null, int limit = 10, string ifNoneMatch = null)
+        public async Task<ESIModelDTO<CorporationsProjectsListing>> GetCorporationProjectsAsync(AuthDTO auth, long corporationId, string state = null, string after = null, string before = null, int limit = 10, string ifNoneMatch = null)
         {
             CheckAuth(auth, Scopes.ESI_CORPORATIONS_READ_PROJECTS_1);
 
@@ -69,7 +69,7 @@ namespace EVEStandard.API
 
             CheckResponse(nameof(GetCorporationProjectsAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 
-            return ReturnModelDTO<List<CorporationProject>>(responseModel);
+            return ReturnModelDTO<CorporationsProjectsListing>(responseModel);
         }
 
         /// <summary>

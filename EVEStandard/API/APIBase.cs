@@ -368,6 +368,30 @@ namespace EVEStandard.API
             }
         }
 
+        /// <summary>
+        /// Extracts a single property from a JSON object response and replaces the response payload
+        /// with that property's raw JSON so it can be deserialized as the expected return type while
+        /// preserving all response metadata.
+        /// </summary>
+        /// <param name="response">The raw API response.</param>
+        /// <param name="propertyName">The JSON property to extract from the root object.</param>
+        protected static void ExtractJsonProperty(APIResponse response, string propertyName)
+        {
+            if (response == null || string.IsNullOrEmpty(response.JSONString))
+            {
+                return;
+            }
+
+            using (var document = JsonDocument.Parse(response.JSONString))
+            {
+                if (document.RootElement.ValueKind == JsonValueKind.Object &&
+                    document.RootElement.TryGetProperty(propertyName, out var element))
+                {
+                    response.JSONString = element.GetRawText();
+                }
+            }
+        }
+
         protected ESIModelDTO<T> ReturnModelDTO<T>(APIResponse response)
         {
             // Build a sensible empty instance for T when response.JSONString is null/empty.

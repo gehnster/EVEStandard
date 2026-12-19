@@ -7,7 +7,6 @@ namespace EVEStandard.Enumerations
     {
         accepted,
         declined,
-        tentative,
-        not_responded
+        tentative
     }
 }

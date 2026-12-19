@@ -23,7 +23,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Listing of all public freelance jobs.
-        /// <para>GET /freelance/jobs/</para>
+        /// <para>GET /freelance-jobs/</para>
         /// <para>This endpoint uses cursor-based pagination.</para>
         /// </summary>
         /// <param name="after">Cursor for pagination (next page). Use the cursor value from a previous response.</param>
@@ -65,7 +65,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Get the details of a freelance job.
-        /// <para>GET /freelance/jobs/{job_id}/</para>
+        /// <para>GET /freelance-jobs/{job_id}/</para>
         /// <para>Jobs without an ACL (public jobs) does not require authentication.</para>
         /// <para>Jobs with an ACL requires authentication, and requires that the character is:</para>
         /// <para>- An active participant of the job, or</para>
@@ -125,7 +125,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Listing of all freelance jobs for your corporation.
-        /// <para>GET /corporations/{corporation_id}/freelance/jobs/</para>
+        /// <para>GET /corporations/{corporation_id}/freelance-jobs/</para>
         /// <para>This endpoint uses cursor-based pagination.</para>
         /// <para>Requires scope: esi-corporations.read_freelance_jobs.v1</para>
         /// <para>Requires role: Project_Manager</para>
@@ -167,7 +167,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Listing of all participants of a freelance job.
-        /// <para>GET /corporations/{corporation_id}/freelance/jobs/{job_id}/participants/</para>
+        /// <para>GET /corporations/{corporation_id}/freelance-jobs/{job_id}/participants/</para>
         /// <para>This endpoint uses cursor-based pagination.</para>
         /// <para>Requires scope: esi-corporations.read_freelance_jobs.v1</para>
         /// <para>Requires role: Project_Manager</para>

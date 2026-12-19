@@ -186,5 +186,37 @@ namespace EVEStandard.Models.Tests
             Assert.Equal("/meta/name/", route.Path);
             Assert.Equal("OK", route.Status);
         }
+
+        [Fact]
+        public void CorporationsProjectsListing_DeserializesCursorAndProjects()
+        {
+            var json = @"{
+                ""cursor"": { ""after"": ""a1"", ""before"": ""b1"" },
+                ""projects"": [
+                    {
+                        ""id"": ""project-uuid"",
+                        ""last_modified"": ""2026-01-02T03:04:05Z"",
+                        ""name"": ""Project Alpha"",
+                        ""progress"": { ""current"": 5, ""desired"": 10 },
+                        ""reward"": { ""initial"": 1000.5, ""remaining"": 500.25 },
+                        ""state"": ""Active""
+                    }
+                ]
+            }";
+
+            var result = JsonSerializer.Deserialize<CorporationsProjectsListing>(json);
+
+            Assert.NotNull(result);
+            Assert.Equal("a1", result.Cursor.After);
+            Assert.Equal("b1", result.Cursor.Before);
+            var project = Assert.Single(result.Projects);
+            Assert.Equal("project-uuid", project.Id);
+            Assert.Equal("Project Alpha", project.Name);
+            Assert.Equal("Active", project.State);
+            Assert.Equal(5, project.Progress.Current);
+            Assert.Equal(10, project.Progress.Desired);
+            Assert.Equal(1000.5, project.Reward.Initial);
+            Assert.Equal(500.25, project.Reward.Remaining);
+        }
     }
 }

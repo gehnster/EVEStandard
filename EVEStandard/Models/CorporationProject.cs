@@ -1,8 +1,31 @@
 using System;
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
 namespace EVEStandard.Models
 {
+    /// <summary>
+    /// Listing of corporation projects
+    /// </summary>
+    public class CorporationsProjectsListing : ModelBase<CorporationsProjectsListing>
+    {
+        #region Properties
+
+        /// <summary>
+        /// Cursor information for pagination
+        /// </summary>
+        [JsonPropertyName("cursor")]
+        public Cursor Cursor { get; set; }
+
+        /// <summary>
+        /// List of projects
+        /// </summary>
+        [JsonPropertyName("projects")]
+        public List<CorporationProject> Projects { get; set; }
+
+        #endregion Properties
+    }
+
     /// <summary>
     /// Corporation project information
     /// </summary>
@@ -11,58 +34,84 @@ namespace EVEStandard.Models
         #region Properties
 
         /// <summary>
-        /// Unique identifier for this project
+        /// Project's ID
         /// </summary>
         [JsonPropertyName("id")]
-        public long Id { get; set; }
+        public string Id { get; set; }
 
         /// <summary>
-        /// The type/category of the project
+        /// Moment this project was last modified. Project contributions also count as a modification
         /// </summary>
-        [JsonPropertyName("type")]
-        public string Type { get; set; }
+        [JsonPropertyName("last_modified")]
+        public DateTime LastModified { get; set; }
 
         /// <summary>
-        /// The title/name of the project
+        /// Project's name
         /// </summary>
-        [JsonPropertyName("title")]
-        public string Title { get; set; }
+        [JsonPropertyName("name")]
+        public string Name { get; set; }
 
         /// <summary>
-        /// Description of the project
+        /// Project's progress
         /// </summary>
-        [JsonPropertyName("description")]
-        public string Description { get; set; }
+        [JsonPropertyName("progress")]
+        public CorporationProjectProgress Progress { get; set; }
 
         /// <summary>
-        /// Status of the project
+        /// Project's reward
         /// </summary>
-        [JsonPropertyName("status")]
-        public string Status { get; set; }
+        [JsonPropertyName("reward")]
+        public CorporationProjectReward Reward { get; set; }
 
         /// <summary>
-        /// When the project was created
+        /// Project's current state
         /// </summary>
-        [JsonPropertyName("created")]
-        public DateTime? Created { get; set; }
+        [JsonPropertyName("state")]
+        public string State { get; set; }
+
+        #endregion Properties
+    }
+
+    /// <summary>
+    /// Corporation project progress
+    /// </summary>
+    public class CorporationProjectProgress : ModelBase<CorporationProjectProgress>
+    {
+        #region Properties
 
         /// <summary>
-        /// When the project was last modified
+        /// Current progress
         /// </summary>
-        [JsonPropertyName("modified")]
-        public DateTime Modified { get; set; }
+        [JsonPropertyName("current")]
+        public long Current { get; set; }
 
         /// <summary>
-        /// Deadline for the project, if any
+        /// Desired progress
         /// </summary>
-        [JsonPropertyName("deadline")]
-        public DateTime? Deadline { get; set; }
+        [JsonPropertyName("desired")]
+        public long Desired { get; set; }
+
+        #endregion Properties
+    }
+
+    /// <summary>
+    /// Corporation project reward information
+    /// </summary>
+    public class CorporationProjectReward : ModelBase<CorporationProjectReward>
+    {
+        #region Properties
 
         /// <summary>
-        /// The character ID of the project creator
+        /// Original amount of ISK that was reserved for this project
         /// </summary>
-        [JsonPropertyName("creator_id")]
-        public long? CreatorId { get; set; }
+        [JsonPropertyName("initial")]
+        public double Initial { get; set; }
+
+        /// <summary>
+        /// Remaining ISK to be awarded
+        /// </summary>
+        [JsonPropertyName("remaining")]
+        public double Remaining { get; set; }
 
         #endregion Properties
     }

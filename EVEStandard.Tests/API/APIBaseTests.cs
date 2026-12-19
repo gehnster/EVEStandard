@@ -382,6 +382,22 @@ namespace EVEStandard.API.Tests
             }
         }
 
+        [Fact]
+        public void ExtractJsonProperty_NumericAndArrayValues_ReplacesJsonString()
+        {
+            var method = typeof(APIBase).GetMethod("ExtractJsonProperty",
+                BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.NotNull(method);
+
+            var wingResponse = new APIResponse { JSONString = @"{""wing_id"": 123456789}" };
+            method.Invoke(null, new object[] { wingResponse, "wing_id" });
+            Assert.Equal("123456789", wingResponse.JSONString);
+
+            var routeResponse = new APIResponse { JSONString = @"{""route"": [30000142, 30000144]}" };
+            method.Invoke(null, new object[] { routeResponse, "route" });
+            Assert.Equal("[30000142, 30000144]", routeResponse.JSONString);
+        }
+
         // Helper method to invoke the private ProcessResponse method using reflection
         private async Task<APIResponse> InvokeProcessResponse(HttpResponseMessage response)
         {

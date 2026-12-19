@@ -50,6 +50,8 @@ namespace EVEStandard.API
 
             CheckResponse(nameof(PostRouteAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 
+            ExtractJsonProperty(responseModel, "route");
+
             return ReturnModelDTO<List<long>>(responseModel);
         }
 

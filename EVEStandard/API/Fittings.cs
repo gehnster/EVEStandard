@@ -62,7 +62,7 @@ namespace EVEStandard.API
         /// <returns><see cref="ESIModelDTO{T}"/> containing a list of fittings.</returns>
         public async Task<ESIModelDTO<ShipFittingCreated>> CreateFittingAsync(AuthDTO auth, ShipFitting fitting)
         {
-            CheckAuth(auth, Scopes.ESI_FITTINGS_READ_FITTINGS_1);
+            CheckAuth(auth, Scopes.ESI_FITTINGS_WRITE_FITTINGS_1);
 
             var responseModel = await PostAsync($"/characters/{auth.CharacterId}/fittings/", auth, fitting);
 

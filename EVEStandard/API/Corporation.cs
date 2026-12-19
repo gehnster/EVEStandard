@@ -180,16 +180,14 @@ namespace EVEStandard.API
         /// <param name="corporationId">An EVE corporation ID.</param>
         /// <param name="page">Which page of results to return. Default value: 1.</param>
         /// <param name="ifNoneMatch">ETag from a previous request. A 304 will be returned if this matches the current ETag.</param>
-        /// <param name="language">Language to use in the response</param>
         /// <returns><see cref="ESIModelDTO{T}"/> containing a list of corporation structures’ information.</returns>
-        public async Task<ESIModelDTO<List<CorporationStructure>>> GetCorporationStructuresAsync(AuthDTO auth, long corporationId, int page = 1, string language = Language.English, string ifNoneMatch = null)
+        public async Task<ESIModelDTO<List<CorporationStructure>>> GetCorporationStructuresAsync(AuthDTO auth, long corporationId, int page = 1, string ifNoneMatch = null)
         {
             CheckAuth(auth, Scopes.ESI_CORPORATIONS_READ_STRUCTURES_1);
 
             var queryParameters = new Dictionary<string, string>
             {
-                { "page", page.ToString() },
-                { "language", language }
+                { "page", page.ToString() }
             };
 
             var responseModel = await GetAsync($"/corporations/{corporationId}/structures/", auth, ifNoneMatch, queryParameters);
@@ -230,7 +228,7 @@ namespace EVEStandard.API
         /// <returns><see cref="ESIModelDTO{T}"/> containing a list of corporation division names.</returns>
         public async Task<ESIModelDTO<CorporationDivision>> GetCorporationDivisionsAsync(AuthDTO auth, long corporationId, string ifNoneMatch = null)
         {
-            CheckAuth(auth, Scopes.ESI_CORPORATIONS_TRACK_MEMBERS_1);
+            CheckAuth(auth, Scopes.ESI_CORPORATIONS_READ_DIVISIONS_1);
 
             var responseModel = await GetAsync($"/corporations/{corporationId}/divisions/", auth, ifNoneMatch);
 
@@ -343,7 +341,7 @@ namespace EVEStandard.API
                 { "page", page.ToString() }
             };
 
-            var responseModel = await GetAsync($"/corporations/{corporationId}/standings/", auth, ifNoneMatch);
+            var responseModel = await GetAsync($"/corporations/{corporationId}/standings/", auth, ifNoneMatch, queryParameters);
 
             CheckResponse(nameof(GetStandingsAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 
@@ -369,7 +367,7 @@ namespace EVEStandard.API
                 { "page", page.ToString() }
             };
 
-            var responseModel = await GetAsync($"/corporations/{corporationId}/starbases/", auth, ifNoneMatch);
+            var responseModel = await GetAsync($"/corporations/{corporationId}/starbases/", auth, ifNoneMatch, queryParameters);
 
             CheckResponse(nameof(GetCorporationStarbasesAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 

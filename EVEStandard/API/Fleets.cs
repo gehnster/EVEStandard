@@ -197,6 +197,8 @@ namespace EVEStandard.API
 
             CheckResponse(nameof(CreateFleetWingAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 
+            ExtractJsonProperty(responseModel, "wing_id");
+
             return ReturnModelDTO<long>(responseModel);
         }
 
@@ -254,6 +256,8 @@ namespace EVEStandard.API
             var responseModel = await PostAsync($"/fleets/{fleetId}/wings/{wingId}/squads/", auth, null, null, null);
 
             CheckResponse(nameof(CreateFleetSquadAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
+
+            ExtractJsonProperty(responseModel, "squad_id");
 
             return ReturnModelDTO<long>(responseModel);
         }
