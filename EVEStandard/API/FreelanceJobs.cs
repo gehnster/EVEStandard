@@ -86,7 +86,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Listing of all freelance jobs a character is actively participating in.
-        /// <para>GET /characters/{character_id}/freelance/jobs/</para>
+        /// <para>GET /characters/{character_id}/freelance-jobs/</para>
         /// <para>Requires scope: esi-characters.read_freelance_jobs.v1</para>
         /// </summary>
         /// <param name="auth">The <see cref="AuthDTO"/> object.</param>
@@ -96,7 +96,7 @@ namespace EVEStandard.API
         {
             CheckAuth(auth, Scopes.ESI_CHARACTERS_READ_FREELANCE_JOBS_1);
 
-            var responseModel = await GetAsync($"/characters/{auth.CharacterId}/freelance/jobs/", auth, ifNoneMatch);
+            var responseModel = await GetAsync($"/characters/{auth.CharacterId}/freelance-jobs/", auth, ifNoneMatch);
 
             CheckResponse(nameof(GetCharacterFreelanceJobsAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 
@@ -105,7 +105,7 @@ namespace EVEStandard.API
 
         /// <summary>
         /// Show your participation in a freelance job.
-        /// <para>GET /characters/{character_id}/freelance/jobs/{job_id}/</para>
+        /// <para>GET /characters/{character_id}/freelance-jobs/{job_id}/participation/</para>
         /// <para>Requires scope: esi-characters.read_freelance_jobs.v1</para>
         /// </summary>
         /// <param name="auth">The <see cref="AuthDTO"/> object.</param>
@@ -116,7 +116,7 @@ namespace EVEStandard.API
         {
             CheckAuth(auth, Scopes.ESI_CHARACTERS_READ_FREELANCE_JOBS_1);
 
-            var responseModel = await GetAsync($"/characters/{auth.CharacterId}/freelance/jobs/{jobId}/", auth, ifNoneMatch);
+            var responseModel = await GetAsync($"/characters/{auth.CharacterId}/freelance-jobs/{jobId}/participation/", auth, ifNoneMatch);
 
             CheckResponse(nameof(GetCharacterFreelanceJobParticipationAsync), responseModel.Error, responseModel.Message, responseModel.LegacyWarning, logger);
 
